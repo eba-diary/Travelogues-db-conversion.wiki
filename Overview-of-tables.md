@@ -3,7 +3,7 @@ The three main tables are `publications`, `travelers`, and `contributions`. If y
 **Important: You will never need to manually assign the `id` column of anything in these tables. They are automatically assigned.**
 
 # publications
-Each row in the `publications` table represents a publication, usually a book. Each have the following rows:
+Each row in the `publications` table represents a publication, usually a book. Every column can be NULL except for `id`. Each have the following rows:
 * `id` - An auto-assigned, unique ID number
 * `title` - Publication title
 * `travel_dates` - A human-readable string representing travel dates that the publication describes. The format mimics how travel dates appear in Kalfatovik.
@@ -16,3 +16,17 @@ Each row in the `publications` table represents a publication, usually a book. E
 * `summary` - Summary of the publication
 * `url` - **Do not put anything here.** Currently unassigned use. Carryover from when the DB was being converted from a spreadsheet. Will likely be used for TEI URLs when we figure out how that works.
 * `iiif` - URL of the IIIF manifest file that can be given to an IIIF reader to display images of book pages.
+
+# travelers
+Each row in the `travelers` table represents a person who contributed to a publication. Usually this is a traveler (because, you know, it's the *Nile Travelogues Database*), but they could be an editor or illustrator or whatever. Every column can be NULL except for `id`.
+* `id` - An auto-assigned, unique ID number
+* `name` - Name of the traveler
+* `nationality` - Nationality of the traveler
+* `gender` - Gender of the traveler
+
+# contributions
+Each row in the `contributions` table represents a contribution to a publication. For example, if Alice and Bob co-authored "Introduction to Databases," there would be two contributions; one for each author. **The only column that can be NULL is `type`, so make sure both the publication and the traveler exist in their respective tables before creating a contribution row.**
+* `id` - Auto-assigned, unique ID number
+* `publication_id` - The `id` of the publication this contribution is for. **The publication with that ID must exist in the `publications` table before you fill in this table**
+* `publication_id` - The `id` of the traveler making the contribution. **The traveler with that ID must exist in the `travelers` table before you fill in this table**
+* `type` - The type of contributor this traveler is for the publication. Usually "Author", but can be "Illustrator" or anything else.
