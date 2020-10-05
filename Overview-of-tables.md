@@ -30,3 +30,6 @@ Each row in the `contributions` table represents a contribution to a publication
 * `publication_id` - The `id` of the publication this contribution is for. **The publication with that ID must exist in the `publications` table before you fill in this table**
 * `publication_id` - The `id` of the traveler making the contribution. **The traveler with that ID must exist in the `travelers` table before you fill in this table**
 * `type` - The type of contributor this traveler is for the publication. Usually "Author", but can be "Illustrator" or anything else.
+
+# Other tables
+`publicationsfts` and `travelersfts` and all tables that start with those names are FTS5 index tables. These are used to speed up searching. For more information, refer to [the official FTS5 documentation](https://sqlite.org/fts5.html). **You will probably never need to modify these** because triggers are set up to automatically update them when you make changes to the `publications` or `travelers` tables.
