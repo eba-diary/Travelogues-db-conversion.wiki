@@ -16,6 +16,7 @@ Each row in the `publications` table represents a publication, usually a book. E
 * `summary` - Summary of the publication
 * `url` - **Do not put anything here.** Currently unassigned use. Carryover from when the DB was being converted from a spreadsheet. Will likely be used for TEI URLs when we figure out how that works.
 * `iiif` - URL of the IIIF manifest file that can be given to an IIIF reader to display images of book pages.
+* `ia_ident` - Internet Archive identifier of this publication. See [IA docs](https://archive.org/services/docs/api/metadata-schema/index.html#archive-org-identifiers) for more info.
 
 # travelers
 Each row in the `travelers` table represents a person who contributed to a publication. Usually this is a traveler (because, you know, it's the *Nile Travelogues Database*), but they could be an editor or illustrator or whatever. Every column can be NULL except for `id`.
